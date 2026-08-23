@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400&display=swap");
+
+/*
+  Design system: "Ventriloc" — a light, editorial palette with a single
+  orange accent rationed to highlights/links/chart strokes. PolySans
+  (the spec's custom display face) isn't available to us, so headings use
+  Inter Tight at weight 400 only — never bolded — per the spec's explicit
+  substitute and "never bold the display type" rule.
+*/
+@theme {
+  --color-graphite: #202020;
+  --color-canvas: #ffffff;
+  --color-ash: #efefef;
+  --color-fog: #f5f5f5;
+  --color-ivory: #ebe6dd;
+  --color-steel: #4d4d4d;
+  --color-slate: #828282;
+  --color-mist: #e8e8e8;
+  --color-ember: #ff682c;
+  --color-brass: #816729;
+
+  --font-display: "Inter Tight", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-btn: 0px;
+  --radius-card: 8px;
+  --radius-card-lg: 20px;
+  --radius-pill: 200px;
+  --radius-feature: 6px 0px 0px 0px;
+
+  --container-page: 1200px;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-mist);
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-graphite);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ember);
+    outline-offset: 2px;
+  }
+}
