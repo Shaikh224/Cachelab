@@ -87,7 +87,7 @@ flowchart LR
         SIM[simulation/engine.py]
         ADVISOR[analysis/advisor.py]
         WORK[workloads/*]
-        CACHE[cache/* (LRU · LFU · FIFO · Random)]
+        CACHE["cache/* (LRU · LFU · FIFO · Random)"]
 
         ROUTES --> SIM
         ROUTES --> ADVISOR
