@@ -3,10 +3,11 @@ from __future__ import annotations
 from enum import Enum
 from typing import Dict, List, Optional
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 from app.config import (
     DEFAULT_TRACE_LIMIT,
+    MAX_BENCHMARK_CAPACITIES,
     MAX_CACHE_CAPACITY,
     MAX_CUSTOM_WORKLOAD_CHARS,
     MAX_SIMULATION_REQUESTS,
@@ -99,6 +100,52 @@ class SimulationResultSchema(BaseModel):
 class SimulateResponse(BaseModel):
     workload_summary: WorkloadSummarySchema
     results: List[SimulationResultSchema]
+
+
+class BenchmarkRequest(BaseModel):
+    workload: WorkloadConfig
+    capacities: List[int] = Field(min_length=1, max_length=MAX_BENCHMARK_CAPACITIES)
+    algorithms: List[Algorithm] = Field(min_length=1)
+    ttl: Optional[float] = Field(default=None, gt=0)
+    seed: Optional[int] = None
+
+    @field_validator("capacities")
+    @classmethod
+    def _validate_capacities(cls, value: List[int]) -> List[int]:
+        for capacity in value:
+            if capacity <= 0 or capacity > MAX_CACHE_CAPACITY:
+                raise ValueError(f"each capacity must be between 1 and {MAX_CACHE_CAPACITY}")
+        return sorted(set(value))
+
+
+class BenchmarkPoint(BaseModel):
+    capacity: int
+    results: List[SimulationResultSchema]
+
+
+class BenchmarkResponse(BaseModel):
+    workload_summary: WorkloadSummarySchema
+    points: List[BenchmarkPoint]
+
+
+class AnalyzeRequest(BaseModel):
+    workload: WorkloadConfig
+    capacity: int = Field(gt=0, le=MAX_CACHE_CAPACITY)
+    ttl: Optional[float] = Field(default=None, gt=0)
+    seed: Optional[int] = None
+
+
+class RecommendationSchema(BaseModel):
+    recommended_algorithm: str
+    hit_rate: float
+    reasons: List[str]
+    workload_signals: Dict[str, float]
+    ranked: List[SimulationResultSchema]
+
+
+class AnalyzeResponse(BaseModel):
+    workload_summary: WorkloadSummarySchema
+    recommendation: RecommendationSchema
 
 
 class AlgorithmInfo(BaseModel):

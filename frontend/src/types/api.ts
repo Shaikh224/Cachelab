@@ -79,6 +79,50 @@ export interface SimulateResponse {
   results: SimulationResult[];
 }
 
+export interface BenchmarkRequest {
+  workload: WorkloadConfig;
+  capacities: number[];
+  algorithms: AlgorithmId[];
+  ttl?: number;
+  seed?: number;
+}
+
+export interface BenchmarkPoint {
+  capacity: number;
+  results: SimulationResult[];
+}
+
+export interface BenchmarkResponse {
+  workload_summary: WorkloadSummary;
+  points: BenchmarkPoint[];
+}
+
+export interface AnalyzeRequest {
+  workload: WorkloadConfig;
+  capacity: number;
+  ttl?: number;
+  seed?: number;
+}
+
+export interface WorkloadSignals {
+  unique_key_ratio: number;
+  top_key_concentration: number;
+  capacity_coverage: number;
+}
+
+export interface Recommendation {
+  recommended_algorithm: AlgorithmId;
+  hit_rate: number;
+  reasons: string[];
+  workload_signals: WorkloadSignals;
+  ranked: SimulationResult[];
+}
+
+export interface AnalyzeResponse {
+  workload_summary: WorkloadSummary;
+  recommendation: Recommendation;
+}
+
 export interface AlgorithmComplexity {
   get: string;
   put: string;

@@ -1,5 +1,9 @@
 import type {
   AlgorithmsResponse,
+  AnalyzeRequest,
+  AnalyzeResponse,
+  BenchmarkRequest,
+  BenchmarkResponse,
   HealthResponse,
   SimulateRequest,
   SimulateResponse,
@@ -63,6 +67,20 @@ export function generateWorkload(config: WorkloadConfig): Promise<WorkloadGenera
 
 export function runSimulation(payload: SimulateRequest): Promise<SimulateResponse> {
   return request<SimulateResponse>("/api/simulate", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function runBenchmark(payload: BenchmarkRequest): Promise<BenchmarkResponse> {
+  return request<BenchmarkResponse>("/api/benchmark", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function runAnalysis(payload: AnalyzeRequest): Promise<AnalyzeResponse> {
+  return request<AnalyzeResponse>("/api/analyze", {
     method: "POST",
     body: JSON.stringify(payload),
   });

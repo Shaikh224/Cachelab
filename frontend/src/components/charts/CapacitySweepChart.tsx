@@ -1,14 +1,24 @@
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import type { CapacityPoint } from "@/hooks/useSimulation";
+import { ChartCard } from "@/components/simulator/charts/ChartCard";
 import { algorithmColor, CHART } from "@/lib/chartTheme";
-import { ChartCard } from "./ChartCard";
+import type { SimulationResult } from "@/types/api";
 
-interface CapacitySweepChartProps {
-  points: CapacityPoint[];
-  algorithms: string[];
+export interface HitRatePoint {
+  capacity: number;
+  results: SimulationResult[];
 }
 
-export function CapacitySweepChart({ points, algorithms }: CapacitySweepChartProps) {
+interface CapacitySweepChartProps {
+  points: HitRatePoint[];
+  algorithms: string[];
+  subtitle?: string;
+}
+
+export function CapacitySweepChart({
+  points,
+  algorithms,
+  subtitle = "Same workload, capacity swept around your configured value",
+}: CapacitySweepChartProps) {
   const data = points.map((point) => {
     const row: Record<string, number> = { capacity: point.capacity };
     for (const result of point.results) {
@@ -18,7 +28,7 @@ export function CapacitySweepChart({ points, algorithms }: CapacitySweepChartPro
   });
 
   return (
-    <ChartCard title="Hit rate vs. cache capacity" subtitle="Same workload, capacity swept around your configured value">
+    <ChartCard title="Hit rate vs. cache capacity" subtitle={subtitle}>
       <div className="h-64">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 4, right: 12, bottom: 0, left: 0 }}>

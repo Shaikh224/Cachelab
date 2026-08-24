@@ -5,7 +5,7 @@ export function Footer() {
     <footer className="border-t border-mist bg-canvas">
       <div className="mx-auto flex max-w-page flex-col gap-4 px-6 py-10 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-slate">
-          CacheLab — deterministic cache algorithm simulation. No LLM in the analysis path.
+          CacheLab: deterministic cache algorithm simulation. No LLM in the analysis path.
         </p>
         <div className="flex items-center gap-6">
           <ApiStatusBadge />

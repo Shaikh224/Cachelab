@@ -1,6 +1,9 @@
 import type { AlgorithmId, WorkloadConfig, WorkloadPattern } from "@/types/api";
 
-export interface SimulatorFormState {
+/** Fields shared by every page that configures a workload (Simulator,
+ * Benchmark) — kept separate so `buildWorkloadConfig` can serve both
+ * without either page's capacity/algorithm fields leaking into it. */
+export interface WorkloadFormFields {
   pattern: WorkloadPattern;
   numRequests: number;
   numKeys: number;
@@ -9,6 +12,9 @@ export interface SimulatorFormState {
   hotTrafficFraction: number;
   skew: number;
   customData: string;
+}
+
+export interface SimulatorFormState extends WorkloadFormFields {
   capacity: number;
   ttlEnabled: boolean;
   ttl: number;
@@ -30,7 +36,7 @@ export const DEFAULT_FORM_STATE: SimulatorFormState = {
   algorithms: ["LRU", "LFU", "FIFO", "Random"],
 };
 
-export function buildWorkloadConfig(form: SimulatorFormState): WorkloadConfig {
+export function buildWorkloadConfig(form: WorkloadFormFields): WorkloadConfig {
   if (form.pattern === "custom") {
     return { pattern: "custom", custom_data: form.customData };
   }

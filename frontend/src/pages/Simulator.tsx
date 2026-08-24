@@ -8,7 +8,7 @@ import { AlgorithmTabs } from "@/components/simulator/AlgorithmTabs";
 import { ComparisonTable } from "@/components/simulator/ComparisonTable";
 import { CacheVisualizer } from "@/components/simulator/CacheVisualizer";
 import { HitRateChart } from "@/components/simulator/charts/HitRateChart";
-import { CapacitySweepChart } from "@/components/simulator/charts/CapacitySweepChart";
+import { CapacitySweepChart } from "@/components/charts/CapacitySweepChart";
 import { CumulativeChart } from "@/components/simulator/charts/CumulativeChart";
 import { EvictionsChart } from "@/components/simulator/charts/EvictionsChart";
 import { KeyFrequencyChart } from "@/components/simulator/charts/KeyFrequencyChart";

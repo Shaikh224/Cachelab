@@ -14,7 +14,7 @@ const HOW_IT_WORKS = [
   {
     title: "Generate or paste a workload",
     description:
-      "Synthesize uniform, hot-key, sequential, or Zipf-distributed traffic — or paste your own key sequence.",
+      "Synthesize uniform, hot-key, sequential, or Zipf-distributed traffic, or paste your own key sequence.",
   },
   {
     title: "Run it against every policy",
@@ -24,7 +24,7 @@ const HOW_IT_WORKS = [
   {
     title: "Read what actually happened",
     description:
-      "Hit rate, evictions, and utilization side by side — plus a deterministic recommendation with the reasoning shown.",
+      "Hit rate, evictions, and utilization side by side, plus a deterministic recommendation with the reasoning shown.",
   },
 ];
 
@@ -108,10 +108,10 @@ export default function Landing() {
             </h2>
             <p className="mt-4 max-w-md text-steel">
               CacheLab analyzes frequency skew, temporal locality, and working-set size from your
-              own workload, then runs every policy against it. The recommendation — and every
-              number behind it — comes from that simulation, never a fabricated estimate.
+              own workload, then runs every policy against it. The recommendation (and every
+              number behind it) comes from that simulation, never a fabricated estimate.
             </p>
-            <ButtonLink to="/simulator" variant="ghost" className="mt-6">
+            <ButtonLink to="/benchmark" variant="ghost" className="mt-6">
               Try it on a workload
             </ButtonLink>
           </Card>
@@ -126,7 +126,7 @@ export default function Landing() {
           </h2>
           <p className="max-w-lg text-steel">
             Every algorithm, workload generator, and recommendation in CacheLab is plain,
-            inspectable code — read it, benchmark it, or send a pull request.
+            inspectable code: read it, benchmark it, or send a pull request.
           </p>
           <a
             href="https://github.com"

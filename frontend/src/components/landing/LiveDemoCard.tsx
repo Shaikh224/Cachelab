@@ -41,7 +41,7 @@ export function LiveDemoCard() {
   return (
     <Card variant="data" className="w-full">
       <div className="mb-4 flex items-center justify-between gap-4">
-        <h3 className="font-display text-lg text-graphite">Live hit rate — Zipf workload</h3>
+        <h3 className="font-display text-lg text-graphite">Live hit rate: Zipf workload</h3>
         <span className="whitespace-nowrap text-xs text-slate">20,000 requests · capacity 100</span>
       </div>
 
